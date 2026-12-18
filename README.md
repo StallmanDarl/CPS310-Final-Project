@@ -1,90 +1,86 @@
-# CPS 310 Final Project
-## Recipe & Meal Planner
 
-A Python-based recipe management and meal planning
-application developed for CPS 310.
+# Recipe & Meal Planner
+
+## Project Description
+
+A Python command-line application that helps users
+browse recipes, search for ingredients, plan weekly
+meals, and generate grocery lists.
 
 ## Features
 
-### Recipe Management
-- Load recipes from JSON files.
-- List all available recipes.
+- List available recipes.
 - Search recipes by name.
 - Search recipes by ingredient.
 - Filter recipes by category.
 - View recipe details.
-
-### Meal Planning
-- Create a seven-day meal plan.
-- Assign recipes to individual weekdays.
-- View the current weekly meal plan.
-- Replace previously assigned meals.
-
-### Planned Features
-- Generate grocery lists from weekly meal plans.
-
-## Project Structure
-
-- `app.py` - Main application and user interface.
-- `recipe_utils.py` - Recipe and meal planning functions.
-- `recipes.json` - Recipe data.
-- `config.json` - Application configuration.
-- `test_recipe_utils.py` - Automated tests.
-- `requirements.txt` - Python dependencies.
+- Create and manage a seven-day meal plan.
+- Generate a grocery list from planned meals.
 
 ## Requirements
 
-- Python 3.12 or newer.
-- Git.
-- Dependencies listed in `requirements.txt`.
+- Python 3.12 or newer
+- Git
+- Docker (optional)
 
-## Setup
+## Installation
 
-### Windows
+Clone the repository:
+
+    git clone https://github.com/StallmanDarl/CPS310-Final-Project
 
 Create a virtual environment:
 
-```powershell
-python -m venv .venv
-```
+    python -m venv .venv
 
-Activate it:
+Activate it on Windows:
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+    .venv\Scripts\Activate.ps1
 
 Install dependencies:
 
-```powershell
-python -m pip install -r requirements.txt
-```
+    python -m pip install -r requirements.txt
 
-Run the application:
+## Running the Application
 
-```powershell
-python app.py
-```
+    python app.py
 
 ## Running Tests
 
-Run the complete test suite:
+    python -m pytest -v
 
-```powershell
-python -m pytest -v
-```
+## Docker
+
+Build the image:
+
+    docker build -t recipe-meal-planner .
+
+Run the application:
+
+    docker run -it --rm recipe-meal-planner
+
+Run tests inside Docker:
+
+    docker run --rm recipe-meal-planner python -m pytest -v
+
+## Project Structure
+
+- app.py: Command-line interface.
+- recipe_utils.py: Recipe and meal-planning functionality.
+- recipes.json: Recipe data.
+- config.json: Application configuration.
+- test_recipe_utils.py: Automated tests.
+- Dockerfile: Container configuration.
+- .dockerignore: Files excluded from Docker builds.
+- .github/workflows/tests.yml: Automated testing workflow.
+
+## Configuration
+
+The application uses config.json for its title,
+recipe data filename, and default serving settings.
 
 ## Development
 
-Features are developed on separate Git branches
-and integrated into `main` through GitHub Pull Requests.
-
-Automated tests are used to verify existing and
-new application functionality.
-
-## Future Development
-
-- Generate grocery lists from weekly meal plans.
-- Add Docker support.
-- Configure automated testing with GitHub Actions.
-- Expand documentation and security practices.
+Features are developed using Git branches,
+GitHub Issues, and pull requests.
+Automated tests are run locally and through GitHub Actions.
